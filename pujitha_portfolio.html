@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Pujitha, first-year Diploma student in Computer Science and Engineering at AANM & VVRSR Polytechnic.">
+  <title>Pujitha | CSE Student Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #111a2e;
+      --surface-2: #16223a;
+      --text: #edf3ff;
+      --muted: #a9b6cc;
+      --accent: #7c9cff;
+      --accent-2: #5de0c1;
+      --line: rgba(255,255,255,.10);
+      --shadow: 0 24px 70px rgba(0,0,0,.28);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 85% 5%, rgba(124,156,255,.16), transparent 28rem),
+        radial-gradient(circle at 5% 35%, rgba(93,224,193,.09), transparent 25rem),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1100px, calc(100% - 40px)); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(11,16,32,.82); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-size: 1.2rem; font-weight: 800; letter-spacing: -.04em; }
+    .brand span { color: var(--accent-2); }
+    .nav-links { display: flex; gap: 26px; align-items: center; color: var(--muted); font-size: .92rem; }
+    .nav-links a:hover { color: var(--text); }
+    .menu-button { display: none; border: 1px solid var(--line); background: var(--surface); color: var(--text); padding: 8px 12px; border-radius: 10px; }
+    .hero { padding: 92px 0 76px; display: grid; grid-template-columns: 1.35fr .8fr; gap: 56px; align-items: center; }
+    .eyebrow { color: var(--accent-2); font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .16em; }
+    h1 { font-size: clamp(3rem, 7vw, 5.6rem); line-height: .99; letter-spacing: -.07em; margin: 18px 0 22px; }
+    h1 span { color: var(--accent); }
+    .hero-copy { color: var(--muted); max-width: 620px; font-size: 1.08rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 12px 19px; border-radius: 12px; font-weight: 750; font-size: .92rem; transition: transform .2s, background .2s; }
+    .button:hover { transform: translateY(-2px); }
+    .primary { background: var(--accent); color: #081126; }
+    .secondary { border: 1px solid var(--line); background: rgba(255,255,255,.04); }
+    .profile-card { position: relative; padding: 28px; border: 1px solid var(--line); border-radius: 26px; background: linear-gradient(145deg, rgba(22,34,58,.96), rgba(17,26,46,.9)); box-shadow: var(--shadow); overflow: hidden; }
+    .profile-card:before { content: ""; position: absolute; width: 190px; height: 190px; border-radius: 50%; background: rgba(124,156,255,.15); filter: blur(2px); right: -70px; top: -80px; }
+    .avatar { width: 112px; height: 112px; display: grid; place-items: center; border-radius: 28px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #0b1020; font-size: 2.7rem; font-weight: 900; margin-bottom: 22px; position: relative; }
+    .profile-card h2 { font-size: 1.5rem; margin-bottom: 3px; }
+    .profile-card > p { color: var(--muted); font-size: .93rem; }
+    .profile-details { display: grid; gap: 13px; margin-top: 25px; padding-top: 21px; border-top: 1px solid var(--line); }
+    .detail { display: flex; justify-content: space-between; gap: 15px; font-size: .88rem; }
+    .detail span:first-child { color: var(--muted); }
+    section { padding: 70px 0; }
+    .section-heading { margin-bottom: 30px; }
+    .section-heading .eyebrow { margin-bottom: 8px; }
+    h2.section-title { font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.1; letter-spacing: -.05em; }
+    .section-intro { color: var(--muted); max-width: 650px; margin-top: 12px; }
+    .about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 22px; }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 26px; }
+    .panel p { color: var(--muted); }
+    .fact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .fact { padding: 17px; border-radius: 15px; background: var(--surface-2); }
+    .fact strong { display: block; color: var(--accent-2); font-size: 1.2rem; }
+    .fact span { color: var(--muted); font-size: .84rem; }
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .skill { padding: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; }
+    .skill-icon { font-size: 1.5rem; margin-bottom: 10px; }
+    .skill h3 { font-size: 1.02rem; margin-bottom: 5px; }
+    .skill p { color: var(--muted); font-size: .9rem; }
+    .learning { display: inline-block; margin-top: 12px; color: var(--accent-2); font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .timeline { border-left: 1px solid rgba(124,156,255,.45); margin-left: 9px; padding-left: 27px; display: grid; gap: 24px; }
+    .timeline-item { position: relative; }
+    .timeline-item:before { content: ""; position: absolute; left: -33px; top: 7px; width: 11px; height: 11px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 0 5px rgba(93,224,193,.12); }
+    .timeline-item h3 { font-size: 1.08rem; }
+    .timeline-item .meta { color: var(--accent); font-size: .86rem; margin: 3px 0 6px; }
+    .timeline-item p { color: var(--muted); }
+    .project-card { border: 1px dashed rgba(124,156,255,.45); background: linear-gradient(140deg, rgba(124,156,255,.08), rgba(93,224,193,.04)); border-radius: 20px; padding: 28px; }
+    .project-card h3 { font-size: 1.2rem; margin-bottom: 8px; }
+    .project-card p { color: var(--muted); max-width: 720px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .tag { border: 1px solid var(--line); color: #cbd7ed; padding: 5px 10px; border-radius: 999px; font-size: .78rem; }
+    .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 20px; }
+    .contact-list { display: grid; gap: 15px; margin-top: 20px; }
+    .contact-row { display: flex; align-items: center; gap: 13px; color: var(--muted); overflow-wrap: anywhere; }
+    .contact-icon { width: 39px; height: 39px; flex: 0 0 39px; display: grid; place-items: center; border-radius: 12px; background: var(--surface-2); color: var(--accent-2); }
+    .contact-row strong { display: block; color: var(--text); font-size: .9rem; }
+    .contact-row a:hover { color: var(--accent-2); }
+    .note { color: var(--muted); font-size: .92rem; }
+    footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted); font-size: .85rem; text-align: center; }
+    @media (max-width: 780px) {
+      .hero, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 65px; gap: 35px; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; position: absolute; top: 74px; left: 0; right: 0; padding: 20px; background: #0f172a; border-bottom: 1px solid var(--line); flex-direction: column; }
+      .nav-links.open { display: flex; }
+      .menu-button { display: inline-block; }
+    }
+    @media (max-width: 480px) {
+      .container { width: min(100% - 30px, 1100px); }
+      .skills-grid, .fact-grid { grid-template-columns: 1fr; }
+      .detail { flex-direction: column; gap: 1px; }
+      section { padding: 54px 0; }
+      .profile-card, .panel { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container" aria-label="Main navigation">
+      <a class="brand" href="#home">pujitha<span>.</span></a>
+      <button class="menu-button" id="menuButton" aria-expanded="false" aria-controls="navLinks">Menu ☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container" id="home">
+      <div>
+        <p class="eyebrow">First-year Diploma Student · CSE</p>
+        <h1>Hello, I'm<br><span>Pujitha.</span></h1>
+        <p class="hero-copy">An enthusiastic Computer Science and Engineering student beginning my journey in technology. I enjoy learning how websites and software are built, exploring new ideas, and turning what I learn into practical projects.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#projects">Explore my work <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <aside class="profile-card" aria-label="Student profile">
+        <div class="avatar" aria-hidden="true">P</div>
+        <h2>Pujitha</h2>
+        <p>Computer Science & Engineering</p>
+        <div class="profile-details">
+          <div class="detail"><span>College</span><strong>AANM & VVRSR Polytechnic</strong></div>
+          <div class="detail"><span>Study year</span><strong>1st Year Diploma</strong></div>
+          <div class="detail"><span>Field</span><strong>Computer Science</strong></div>
+          <div class="detail"><span>Based in</span><strong>Andhra Pradesh, India</strong></div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">A little about me</p>
+          <h2 class="section-title">Curious mind. Growing skills.</h2>
+          <p class="section-intro">I am at the beginning of my programming journey, building a strong foundation one concept at a time.</p>
+        </div>
+        <div class="about-grid">
+          <div class="panel">
+            <p>I am Pujitha, a first-year Diploma student in the Computer Science and Engineering branch at AANM & VVRSR Polytechnic. I am interested in technology, problem-solving, and creative web development. My current focus is understanding programming fundamentals, improving my logical thinking, and learning to create clean, user-friendly websites.</p>
+            <br>
+            <p>This portfolio is a snapshot of my learning journey. As I gain experience, I will keep adding projects, skills, and achievements here.</p>
+          </div>
+          <div class="fact-grid">
+            <div class="fact"><strong>01</strong><span>Curious learner</span></div>
+            <div class="fact"><strong>CSE</strong><span>Diploma branch</span></div>
+            <div class="fact"><strong>Web</strong><span>Area of interest</span></div>
+            <div class="fact"><strong>2026</strong><span>Learning journey</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">What I'm learning</p>
+          <h2 class="section-title">Skills & interests</h2>
+          <p class="section-intro">I am developing these skills through coursework, practice, and personal exploration.</p>
+        </div>
+        <div class="skills-grid">
+          <article class="skill"><div class="skill-icon">🌐</div><h3>HTML</h3><p>Learning to structure web pages with meaningful elements.</p><span class="learning">Currently learning</span></article>
+          <article class="skill"><div class="skill-icon">🎨</div><h3>CSS</h3><p>Exploring layouts, colors, responsive design, and styling.</p><span class="learning">Currently learning</span></article>
+          <article class="skill"><div class="skill-icon">💻</div><h3>Programming</h3><p>Building logic and understanding core programming concepts.</p><span class="learning">Building foundations</span></article>
+          <article class="skill"><div class="skill-icon">🧩</div><h3>Problem Solving</h3><p>Practising step-by-step thinking and breaking down problems.</p><span class="learning">Practising</span></article>
+          <article class="skill"><div class="skill-icon">🔎</div><h3>Computer Basics</h3><p>Strengthening my understanding of computers and technology.</p><span class="learning">Building foundations</span></article>
+          <article class="skill"><div class="skill-icon">📚</div><h3>Continuous Learning</h3><p>Enjoying new topics and learning through hands-on practice.</p><span class="learning">Always learning</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">My academic journey</p>
+          <h2 class="section-title">Education</h2>
+        </div>
+        <div class="panel">
+          <div class="timeline">
+            <div class="timeline-item">
+              <h3>Diploma in Computer Science & Engineering</h3>
+              <div class="meta">AANM & VVRSR Polytechnic · First Year · Present</div>
+              <p>Learning the fundamentals of computing and beginning to explore programming, web technologies, and technical problem-solving.</p>
+            </div>
+            <div class="timeline-item">
+              <h3>Next milestone</h3>
+              <div class="meta">In progress</div>
+              <p>Strengthen programming fundamentals, complete beginner-friendly projects, and build confidence through regular practice.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Learning by doing</p>
+          <h2 class="section-title">Projects & practice</h2>
+          <p class="section-intro">A place for the work I create as I learn. More projects will be added as my skills grow.</p>
+        </div>
+        <article class="project-card">
+          <h3>Personal Portfolio Website</h3>
+          <p>A responsive, single-page portfolio created with HTML and CSS to introduce myself, share my academic background, and make it easy to contact me. This is an early step in learning how real websites are planned and built.</p>
+          <div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">Responsive design</span><span class="tag">Beginner project</span></div>
+        </article>
+        <p class="note" style="margin-top:16px;">More projects coming soon — this section can grow with your coursework and practice.</p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Let's connect</p>
+          <h2 class="section-title">Contact me</h2>
+          <p class="section-intro">Have a question, an idea, or an opportunity to learn together? Feel free to reach out.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="panel">
+            <h3>Get in touch</h3>
+            <div class="contact-list">
+              <div class="contact-row"><div class="contact-icon">✉</div><div><strong>Email</strong><a href="mailto:sagapoojithasai@mail.com">sagapoojithasai@mail.com</a></div></div>
+              <div class="contact-row"><div class="contact-icon">☎</div><div><strong>Phone</strong><a href="tel:+919963766243">+91 99637 66243</a></div></div>
+              <div class="contact-row"><div class="contact-icon">⌂</div><div><strong>College</strong><span>AANM & VVRSR Polytechnic</span></div></div>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Thank you for visiting!</h3>
+            <p class="note" style="margin-top:10px;">I appreciate your time and interest in my portfolio. I am excited to keep learning, take on new challenges, and improve with every project.</p>
+            <a class="button primary" style="margin-top:22px;" href="mailto:sagapoojithasai@mail.com?subject=Hello%20Pujitha">Send me an email ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="year">2026</span> Pujitha · Built with curiosity and code.</div>
+  </footer>
+  <script>
+    const menuButton = document.getElementById('menuButton');
+    const navLinks = document.getElementById('navLinks');
+    menuButton.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+      });
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
